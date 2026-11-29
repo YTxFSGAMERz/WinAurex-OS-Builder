@@ -5,6 +5,17 @@ title WinAurex OS - High-Speed Deployment Engine
 color 1F
 mode con: cols=96 lines=36
 
+if not defined TEMP set "TEMP=X:\Windows\Temp"
+if not defined TMP set "TMP=X:\Windows\Temp"
+if not exist "%TEMP%" mkdir "%TEMP%" >nul 2>&1
+
+:: Pre-initialize all DiskPart script/temporary file paths globally so parenthesized blocks evaluate them safely
+set "DP_SCRIPT=%TEMP%\diskpart_winaurex.txt"
+set "DP_FIND_ESP=%TEMP%\dp_esp.txt"
+set "DP_ACT=%TEMP%\dp_act.txt"
+set "DP_TMP=%TEMP%\dp_tmp.txt"
+set "DP_INFO=%TEMP%\dp_info.txt"
+
 :: 1. Search for Install Image (install.wim or install.esd) across drives with retry loop
 set "INSTALL_WIM="
 set "INSTALL_DRIVE="
@@ -698,7 +709,9 @@ if "!CFG_PARTMODE!"=="AUTO" (
             (
             echo select volume !CFG_TARGET_VOL!
             echo assign letter=W
-            ) | diskpart >nul 2>&1
+            ) > "%DP_ACT%"
+            diskpart /s "%DP_ACT%" >nul 2>&1
+            del "%DP_ACT%" >nul 2>&1
         )
     )
     if "!CFG_FORMAT_TARGET!"=="YES" (
@@ -706,7 +719,9 @@ if "!CFG_PARTMODE!"=="AUTO" (
         (
         echo select volume W
         echo format quick fs=ntfs label="WinAurex"
-        ) | diskpart >nul 2>&1
+        ) > "%DP_ACT%"
+        diskpart /s "%DP_ACT%" >nul 2>&1
+        del "%DP_ACT%" >nul 2>&1
     )
     REM Ensure S: is mounted for EFI System Partition
     if not exist S:\ (
@@ -714,7 +729,9 @@ if "!CFG_PARTMODE!"=="AUTO" (
             (
             echo select volume !CFG_ESP_VOL!
             echo assign letter=S
-            ) | diskpart >nul 2>&1
+            ) > "%DP_ACT%"
+            diskpart /s "%DP_ACT%" >nul 2>&1
+            del "%DP_ACT%" >nul 2>&1
         )
     )
 )
@@ -758,7 +775,6 @@ echo.
 echo [3/5] Configuring UEFI Bootloader...
 if not exist S:\ (
     echo [*] Searching for EFI System Partition...
-    set "DP_FIND_ESP=%TEMP%\dp_esp.txt"
     (
     echo select disk !CFG_DISK!
     echo select partition 1
