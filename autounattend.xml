@@ -97,6 +97,10 @@
           <Order>2</Order>
           <CommandLine>powershell.exe -WindowStyle Normal -ExecutionPolicy Bypass -NoProfile -Command "&amp; { if (Test-Path 'C:\Users\Public\Desktop\Post Install') { Write-Host 'WinAurex Post Install Suite Ready on Desktop!' } }"</CommandLine>
         </SynchronousCommand>
+        <SynchronousCommand wcm:action="add">
+          <Order>3</Order>
+          <CommandLine>powershell.exe -WindowStyle Hidden -ExecutionPolicy Bypass -NoProfile -Command "&amp; { $m='[DllImport(\&quot;psapi.dll\&quot;)]public static extern int EmptyWorkingSet(IntPtr h);'; $t=Add-Type -MemberDefinition $m -Name M -Namespace W -PassThru; [System.GC]::Collect(); Get-Process | ForEach-Object { try { $t::EmptyWorkingSet($_.Handle) | Out-Null } catch {} } }"</CommandLine>
+        </SynchronousCommand>
       </FirstLogonCommands>
     </component>
   </settings>

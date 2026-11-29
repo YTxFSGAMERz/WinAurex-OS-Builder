@@ -867,11 +867,17 @@ reg add "HKLM\wSYSTEM\ControlSet001\Control\ComputerName\ActiveComputerName" /v 
 reg add "HKLM\wSYSTEM\ControlSet001\Services\Tcpip\Parameters" /v "NV Hostname" /t REG_SZ /d "!CFG_HOSTNAME!" /f >nul 2>&1
 reg add "HKLM\wSYSTEM\ControlSet001\Services\Tcpip\Parameters" /v Hostname /t REG_SZ /d "!CFG_HOSTNAME!" /f >nul 2>&1
 
+:: SvcHost Grouping & Memory Architecture Tweaks (Saves ~600-800 MB RAM by grouping 70+ svchosts into shared hosts)
+reg add "HKLM\wSYSTEM\ControlSet001\Control" /v SvcHostSplitThresholdInKB /t REG_DWORD /d 36700160 /f >nul 2>&1
+reg add "HKLM\wSYSTEM\ControlSet001\Control\Session Manager\Memory Management" /v LargeSystemCache /t REG_DWORD /d 0 /f >nul 2>&1
+reg add "HKLM\wSYSTEM\ControlSet001\Control\Session Manager\Memory Management" /v DisablePagingExecutive /t REG_DWORD /d 1 /f >nul 2>&1
+
 :: Disable non-essential, telemetry, Defender & security services and filter drivers
 for %%S in (
     DoSvc PcaSvc TrkWks PhoneSvc SensorService SensrSvc SensorDataService wisvc RetailDemo
     DiagTrack dmwappushservice diagnosticshub.standardcollector.service WerSvc MapsBroker lfsvc WbioSrvc
     wuauserv UsoSvc WaaSMedicSvc WinDefend WdNisSvc Sense SecurityHealthService wscsvc WdBoot WdFilter WdNisDrv WSearch SysMain TrustedInstaller
+    Spooler TabletInputService FontCache bthserv BthAvctpSvc WpcMonSvc SharedAccess
 ) do (
     reg add "HKLM\wSYSTEM\ControlSet001\Services\%%S" /v Start /t REG_DWORD /d 4 /f >nul 2>&1
 )
