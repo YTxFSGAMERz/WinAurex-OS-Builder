@@ -871,7 +871,7 @@ reg add "HKLM\wSYSTEM\ControlSet001\Services\Tcpip\Parameters" /v Hostname /t RE
 for %%S in (
     DoSvc PcaSvc TrkWks PhoneSvc SensorService SensrSvc SensorDataService wisvc RetailDemo
     DiagTrack dmwappushservice diagnosticshub.standardcollector.service WerSvc MapsBroker lfsvc WbioSrvc
-    wuauserv UsoSvc WaaSMedicSvc WinDefend WdNisSvc Sense SecurityHealthService wscsvc WdBoot WdFilter WdNisDrv WSearch SysMain
+    wuauserv UsoSvc WaaSMedicSvc WinDefend WdNisSvc Sense SecurityHealthService wscsvc WdBoot WdFilter WdNisDrv WSearch SysMain TrustedInstaller
 ) do (
     reg add "HKLM\wSYSTEM\ControlSet001\Services\%%S" /v Start /t REG_DWORD /d 4 /f >nul 2>&1
 )
@@ -884,6 +884,11 @@ reg unload HKLM\wSYSTEM >nul 2>&1
 
 reg load HKLM\wSOFTWARE W:\Windows\System32\config\SOFTWARE >nul 2>&1
 reg add "HKLM\wSOFTWARE\Microsoft\Windows\CurrentVersion\OOBE" /v BypassNRO /t REG_DWORD /d 1 /f >nul 2>&1
+
+:: Disable Windows Automatic Maintenance & Background App Churn
+reg add "HKLM\wSOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\Maintenance" /v MaintenanceDisabled /t REG_DWORD /d 1 /f >nul 2>&1
+reg add "HKLM\wSOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v LetAppsRunInBackground /t REG_DWORD /d 2 /f >nul 2>&1
+reg add "HKLM\wSOFTWARE\Policies\Microsoft\Windows\AppPrivacy" /v LetAppsRunInBackground_UserInControlFlag /t REG_DWORD /d 0 /f >nul 2>&1
 
 :: Eradicate Startup Run key for SecurityHealthSystray & Neutralize windowsdefender protocol
 reg delete "HKLM\wSOFTWARE\Microsoft\Windows\CurrentVersion\Run" /v SecurityHealth /f >nul 2>&1
