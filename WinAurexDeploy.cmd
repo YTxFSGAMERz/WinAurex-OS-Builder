@@ -884,6 +884,15 @@ reg unload HKLM\wSYSTEM >nul 2>&1
 
 reg load HKLM\wSOFTWARE W:\Windows\System32\config\SOFTWARE >nul 2>&1
 reg add "HKLM\wSOFTWARE\Microsoft\Windows\CurrentVersion\OOBE" /v BypassNRO /t REG_DWORD /d 1 /f >nul 2>&1
+reg add "HKLM\wSOFTWARE\Microsoft\Windows\CurrentVersion\OOBE" /v DisableOOBEUpdate /t REG_DWORD /d 1 /f >nul 2>&1
+reg add "HKLM\wSOFTWARE\Microsoft\Windows\CurrentVersion\OOBE" /v DisableZDX /t REG_DWORD /d 1 /f >nul 2>&1
+reg add "HKLM\wSOFTWARE\Microsoft\Windows\CurrentVersion\OOBE" /v SkipMachineOOBE /t REG_DWORD /d 1 /f >nul 2>&1
+reg add "HKLM\wSOFTWARE\Microsoft\Windows\CurrentVersion\OOBE" /v SkipUserOOBE /t REG_DWORD /d 1 /f >nul 2>&1
+reg add "HKLM\wSOFTWARE\Policies\Microsoft\Windows\OOBE" /v DisableOOBEUpdate /t REG_DWORD /d 1 /f >nul 2>&1
+reg add "HKLM\wSOFTWARE\Policies\Microsoft\Windows\OOBE" /v DisableZDX /t REG_DWORD /d 1 /f >nul 2>&1
+reg add "HKLM\wSOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v DisableWindowsUpdateAccess /t REG_DWORD /d 1 /f >nul 2>&1
+reg add "HKLM\wSOFTWARE\Policies\Microsoft\Windows\WindowsUpdate" /v DoNotConnectToWindowsUpdateInternetLocations /t REG_DWORD /d 1 /f >nul 2>&1
+reg add "HKLM\wSOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" /v NoAutoUpdate /t REG_DWORD /d 1 /f >nul 2>&1
 
 :: Disable Windows Automatic Maintenance & Background App Churn
 reg add "HKLM\wSOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\Maintenance" /v MaintenanceDisabled /t REG_DWORD /d 1 /f >nul 2>&1
