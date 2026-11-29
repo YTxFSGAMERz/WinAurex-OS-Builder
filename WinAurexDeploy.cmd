@@ -27,7 +27,7 @@ for %%d in (C D E F G H I J K L M N O P Q R S T U V W Y Z) do (
 if not defined INSTALL_WIM (
     set /a RETRY_COUNT+=1
     if !RETRY_COUNT! leq 5 (
-        echo [*] Waiting for optical/installation drives to initialize (Attempt !RETRY_COUNT!/5)...
+        echo [*] Waiting for optical/installation drives to initialize [Attempt !RETRY_COUNT!/5]...
         ping -n 3 127.0.0.1 >nul
         goto :SCAN_DRIVES
     )
@@ -324,7 +324,7 @@ if /i "!CP_TYPE!"=="C" goto :PARTITION_MANAGER
 set "DP_ACT=%TEMP%\dp_act.txt"
 if "!CP_TYPE!"=="1" (
     echo.
-    echo Enter partition size in Megabytes (e.g. 64000 for 64 GB, 120000 for 120 GB)
+    echo Enter partition size in Megabytes [e.g. 64000 for 64 GB, 120000 for 120 GB]
     echo Press ENTER with no input to use ALL remaining unallocated space:
     set "CP_SIZE="
     set /p CP_SIZE="Size in MB: "
@@ -661,7 +661,7 @@ echo [*] Source Image: !INSTALL_WIM!
 echo.
 
 if "!CFG_PARTMODE!"=="AUTO" (
-    echo [1/5] Partitioning and formatting Disk !CFG_DISK! (UEFI / GPT layout)...
+    echo [1/5] Partitioning and formatting Disk !CFG_DISK! [UEFI / GPT layout]...
     set "DP_SCRIPT=%TEMP%\diskpart_winaurex.txt"
     (
     echo select disk !CFG_DISK!
@@ -692,7 +692,7 @@ if "!CFG_PARTMODE!"=="AUTO" (
     )
 ) else (
     echo [1/5] Configuring Target Partition for Manual Deployment...
-    :: If target volume assignment wasn't locked to W:, re-assign now
+    REM If target volume assignment wasn't locked to W:, re-assign now
     if not exist W:\ (
         if defined CFG_TARGET_VOL (
             (
@@ -708,7 +708,7 @@ if "!CFG_PARTMODE!"=="AUTO" (
         echo format quick fs=ntfs label="WinAurex"
         ) | diskpart >nul 2>&1
     )
-    :: Ensure S: is mounted for EFI System Partition
+    REM Ensure S: is mounted for EFI System Partition
     if not exist S:\ (
         if not "!CFG_ESP_VOL!"=="AUTO" (
             (
@@ -731,12 +731,12 @@ echo.
 
 :: Apply Image via DISM with or without CompactOS
 if "!CFG_COMPACT!"=="YES" (
-    echo [2/5] Applying WinAurex OS Image via DISM with CompactOS (~2 minutes)...
+    echo [2/5] Applying WinAurex OS Image via DISM with CompactOS [~2 minutes]...
     echo.
     dism /Apply-Image /ImageFile:"!INSTALL_WIM!" /Index:1 /ApplyDir:W:\ /Compact
     compact.exe /CompactOS:always >nul 2>&1
 ) else (
-    echo [2/5] Applying WinAurex OS Image via DISM (~2 minutes)...
+    echo [2/5] Applying WinAurex OS Image via DISM [~2 minutes]...
     echo.
     dism /Apply-Image /ImageFile:"!INSTALL_WIM!" /Index:1 /ApplyDir:W:\
 )
